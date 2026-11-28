@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aplikasi pengelola daftar tugas kuliah dibuat dengan TypeScript dan Vite." />
+    <title>Daftar Tugas Kuliah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <div class="topbar__brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1 id="app-title">Daftar Tugas Kuliah</h1>
+        </div>
+        <span class="versi" id="app-version"></span>
+      </div>
+    </header>
+
+    <main class="wrap layout">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="form-panel__head">
+          <h2 id="form-title">Tambah tugas</h2>
+          <p class="form-panel__sub">Catat tugas biar tenggat tidak terlewat.</p>
+        </div>
+
+        <form id="form-tugas" novalidate>
+          <div class="field">
+            <label for="judul">Judul tugas</label>
+            <input id="judul" name="judul" type="text" maxlength="100" placeholder="Mis. Laporan praktikum 4" required />
+            <p class="error" id="judul-error" role="alert" hidden>Judul tugas wajib diisi.</p>
+          </div>
+
+          <div class="field">
+            <label for="matkul">Mata kuliah</label>
+            <input id="matkul" name="matkul" type="text" maxlength="60" placeholder="Mis. Pengembangan Aplikasi Web" />
+          </div>
+
+          <div class="field">
+            <label for="deadline">Tenggat</label>
+            <input id="deadline" name="deadline" type="date" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary" id="btn-submit">Tambah tugas</button>
+            <button type="button" class="btn" id="btn-batal" hidden>Batal</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-panel" aria-labelledby="list-title">
+        <div class="list-head">
+          <div>
+            <h2 id="list-title">Tugas saya</h2>
+            <p class="ringkas" id="ringkas" aria-live="polite"></p>
+          </div>
+          <div class="filter" role="group" aria-label="Filter status">
+            <button type="button" class="chip" data-filter="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="chip" data-filter="belum" aria-pressed="false">Belum selesai</button>
+            <button type="button" class="chip" data-filter="selesai" aria-pressed="false">Selesai</button>
+          </div>
+        </div>
+        <ul class="tugas-list" id="tugas-list"></ul>
+      </section>
+    </main>
+
+    <section class="wrap penjelasan" aria-labelledby="penjelasan-title">
+      <div class="penjelasan__head">
+        <h2 id="penjelasan-title">Tentang proyek ini</h2>
+        <p class="penjelasan__intro">
+          Ringkasan alat yang dipakai untuk membangun aplikasi ini. Klik tiap judul untuk membuka penjelasannya.
+        </p>
+      </div>
+
+      <div class="accordion-grid">
+        <details>
+          <summary>Git dan GitHub</summary>
+          <p>
+            Git mencatat riwayat perubahan kode lewat <strong>commit</strong>, sehingga setiap versi bisa
+            dilihat atau dikembalikan. Pekerjaan dipisah ke <strong>branch</strong> (mis. <code>fitur-edit</code>)
+            supaya <code>main</code> tetap stabil, lalu digabung dengan <strong>merge</strong>. Jika dua branch
+            mengubah baris yang sama, terjadi <strong>merge conflict</strong> yang harus dipilih/diselesaikan
+            manual. <strong>GitHub</strong> menyimpan repository secara online: <code>git push</code> mengirim
+            commit, <code>git pull</code> mengambil perubahan terbaru, dan <strong>Pull Request</strong> dipakai
+            untuk meninjau perubahan sebelum digabung. File <code>.gitignore</code> menjaga
+            <code>node_modules</code>, <code>dist</code>, dan <code>.env</code> tidak ikut terunggah.
+          </p>
+        </details>
+
+        <details>
+          <summary>npm dan package.json</summary>
+          <p>
+            npm adalah pengelola paket Node.js. <code>package.json</code> mendaftar proyek, skrip
+            (<code>npm run dev</code>, <code>npm run build</code>), serta paket yang dipakai.
+            <strong>dependencies</strong> dibutuhkan saat aplikasi berjalan, sedangkan
+            <strong>devDependencies</strong> hanya dibutuhkan saat pengembangan/build (di proyek ini:
+            <code>typescript</code> dan <code>vite</code>). <strong>Semantic versioning</strong> berbentuk
+            MAJOR.MINOR.PATCH: <em>major</em> berarti ada perubahan yang bisa merusak, <em>minor</em> menambah
+            fitur yang kompatibel, <em>patch</em> memperbaiki bug. Tanda <code>^</code> pada
+            <code>^8.4.0</code> mengizinkan update minor dan patch, tetapi tidak major.
+            <code>package-lock.json</code> mengunci versi persis yang terpasang.
+          </p>
+        </details>
+
+        <details>
+          <summary>TypeScript</summary>
+          <p>
+            TypeScript adalah JavaScript yang ditambah sistem tipe, sehingga kesalahan seperti salah nama
+            properti atau salah tipe data ketahuan sebelum aplikasi dijalankan. Di kode ini dipakai:
+            <em>primitive types</em> (<code>string</code>, <code>number</code>, <code>boolean</code>),
+            <em>array</em> (<code>Tugas[]</code>), <em>interface</em> (<code>Tugas</code>),
+            <em>type alias</em> dan <em>union type</em> (<code>type Status = 'belum' | 'selesai'</code>), serta
+            <em>generics</em> (<code>loadFromStorage&lt;T&gt;</code>).
+          </p>
+        </details>
+
+        <details>
+          <summary>Vite</summary>
+          <p>
+            Vite adalah alat pengembangan dan build. Saat <code>npm run dev</code>, Vite menyajikan file
+            langsung ke browser dengan hot reload yang cepat. Saat <code>npm run build</code>, Vite
+            menggabungkan dan memperkecil kode menjadi folder <code>dist/</code> yang siap diunggah ke
+            website pribadi.
+          </p>
+        </details>
+
+        <details>
+          <summary>Environment variables (.env)</summary>
+          <p>
+            Konfigurasi dipisah dari kode lewat file <code>.env</code>, dibaca dengan
+            <code>import.meta.env.VITE_*</code>. Di sini hanya berisi data non-rahasia (nama aplikasi,
+            versi, nama penulis). <code>.env</code> masuk <code>.gitignore</code>, sedangkan
+            <code>.env.example</code> diunggah sebagai contoh isi. Perlu diingat: semua variabel
+            <code>VITE_*</code> ikut tertanam di hasil build dan bisa dibaca siapa pun di browser, jadi
+            password atau API key tidak boleh disimpan di sini.
+          </p>
+        </details>
+
+        <details>
+          <summary>Compiler, transpiler, dan bundler</summary>
+          <p>
+            <strong>Compiler</strong> menerjemahkan kode dari satu bahasa ke bentuk lain; di proyek ini
+            <code>tsc</code> (compiler TypeScript) memeriksa tipe dan menerjemahkan TypeScript.
+            <strong>Transpiler</strong> adalah jenis compiler yang menerjemahkan antar bahasa tingkat setara
+            (TypeScript ke JavaScript); saat dev dan build, Vite memakai esbuild/Oxc untuk melepas anotasi
+            tipe dengan sangat cepat tanpa memeriksa tipe, jadi pemeriksaan tipenya dijalankan oleh
+            <code>tsc</code> (lewat <code>npm run typecheck</code> dan <code>npm run build</code>).
+            <strong>Bundler</strong> menggabungkan banyak modul (<code>main.ts</code>, <code>storage.ts</code>,
+            CSS, dst.) menjadi sedikit file teroptimasi yang dimuat browser; bagian ini dikerjakan Vite
+            saat build.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap" id="footer-info"></div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
