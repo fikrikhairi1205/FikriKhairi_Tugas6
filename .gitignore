@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# hasil build
+dist/
+
+# environment variables (berisi konfigurasi lokal, jangan di-upload)
+.env
+.env.local
+.env.*.local
+
+# log & file sistem
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
