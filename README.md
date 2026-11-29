@@ -178,8 +178,8 @@ Aku bikin beberapa branch terpisah supaya `main` tetap rapi.
 
 ### 5. Pull Request
 
-![Pull Request](pullRequest.png)
-![Pull Request](pullRequest1.png)
+![Pull Request](screenshots/pullRequest.png)
+![Pull Request](screenshots/pullRequest1.png)
 
 ---
 
